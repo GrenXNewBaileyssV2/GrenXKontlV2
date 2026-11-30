@@ -94773,12 +94773,48 @@ export const proto = $root.proto = (() => {
                         break;
                     }
                 case 127: {
-                        message.rootSecretDistributeMessage = $root.proto.Message.RootSecretDistributeMessage.decode(reader, reader.uint32());
-                        break;
-                    }
-                default:
-                    reader.skipType(tag & 7);
-                    break;
+    message.rootSecretDistributeMessage =
+        $root.proto.Message.RootSecretDistributeMessage.decode(reader, reader.uint32());
+    break;
+}
+
+case 900: case 901: case 902: case 903: case 904:
+case 905: case 906: case 907: case 908: case 909:
+case 910: case 911: case 912: case 913: case 914:
+case 915: case 916: case 917: case 918: case 919: {
+    if (!message._futureProofSlots) message._futureProofSlots = Object.create(null);
+    const fieldNum = tag >>> 3;
+    const decoded  = $root.proto.Message.FutureProofMessage.decode(reader, reader.uint32());
+    (message._futureProofSlots[fieldNum] ??= []).push(decoded);
+    break;
+}
+
+// ===== Unknown Message Fallbacks =====
+case 990: {
+    message.unknownMessageBytes = reader.bytes();
+    break;
+}
+case 991: {
+    message.unknownMessageFieldNumber = reader.uint32();
+    break;
+}
+case 992: {
+    message.unknownMessageTypeName = reader.string();
+    break;
+}
+case 995: {
+    message.unknownMessage = reader.bytes();
+    break;
+}
+case 999: {
+    message.unknown = $root.proto.Message.FutureProofMessage.decode(reader, reader.uint32());
+    break;
+}
+// =================================
+
+default:
+    reader.skipType(tag & 7);
+    break;
                 }
             }
             return message;
