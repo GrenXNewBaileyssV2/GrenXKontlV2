@@ -2,7 +2,7 @@
   "name": "@poucode/baileys",
   "type": "module",
   "version": "2.0.1",
-  "description": "WaBail \u2014 PouCode fork of Baileys: WhatsApp Web WebSocket library with merged extra socket layers (privacy, interop, GraphQL, message builder), sticker packs, SQLite auth state, native rich message support, anti-ban sender, and anti-crash protection",
+  "description": "WaBail — GRENXHARIMAU fork of Baileys: WhatsApp Web WebSocket library with merged extra socket layers (privacy, interop, GraphQL, message builder), sticker packs, SQLite auth state, native rich message support, anti-ban sender, and anti-crash protection",
   "keywords": [
     "poucode",
     "baileys",
@@ -206,7 +206,7 @@
   },
   "packageManager": "yarn@4.9.2",
   "engines": {
-    "node": ">=22.0.0 <25.0.0"
+    "node": ">=23.0.0 <25.0.0"
   },
   "bugs": {
     "url": "https://github.com/GrenXNewBaileyssV2/GrenXKontlV2/issues"
