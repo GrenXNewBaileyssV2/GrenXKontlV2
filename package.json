@@ -1,8 +1,18 @@
 {
   "name": "@poucode/baileys",
-  "type": "module",
   "version": "2.0.1",
   "description": "WaBail — GRENXHARIMAU fork of Baileys: WhatsApp Web WebSocket library with merged extra socket layers (privacy, interop, GraphQL, message builder), sticker packs, SQLite auth state, native rich message support, anti-ban sender, and anti-crash protection",
+  "type": "module",
+  "license": "MIT",
+  "author": "PouCode",
+  "homepage": "https://github.com/GrenXNewBaileyssV2/GrenXKontlV2",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GrenXNewBaileyssV2/GrenXKontlV2.git"
+  },
+  "bugs": {
+    "url": "https://github.com/GrenXNewBaileyssV2/GrenXKontlV2/issues"
+  },
   "keywords": [
     "poucode",
     "baileys",
@@ -19,13 +29,6 @@
     "anti-ban",
     "anti-crash"
   ],
-  "homepage": "https://github.com/GrenXNewBaileyssV2/GrenXKontlV2",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/GrenXNewBaileyssV2/GrenXKontlV2.git"
-  },
-  "license": "MIT",
-  "author": "PouCode",
   "main": "lib/index.js",
   "module": "lib/index.js",
   "types": "lib/index.d.ts",
@@ -78,7 +81,7 @@
     "engine-requirements.js"
   ],
   "scripts": {
-    "clean": "node -e \"import('node:fs').then(fs=>fs.rmSync('lib',{recursive:true,force:true}))\"",
+    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('lib', { recursive: true, force: true }))\"",
     "build:all": "npm run check:syntax && npm run doctor && npm test",
     "build:docs": "typedoc",
     "build:tsc": "npm run check:syntax && npm run doctor",
@@ -101,11 +104,11 @@
     "test:anticrash": "node --test test/anti-crash.test.mjs",
     "test:all": "node --test test/smoke.test.mjs test/transports.test.mjs test/features.test.mjs test/proto.test.mjs test/rich.test.mjs test/interactive-message.test.mjs test/interactive-response.test.mjs test/anti-ban.test.mjs test/anti-crash.test.mjs test/auto-reply.test.mjs",
     "test:interactive": "node --test test/interactive-message.test.mjs",
-    "doctor": "node scripts/doctor.js",
-    "check:syntax": "node scripts/check-syntax.js",
     "test:interactive-response": "node --test test/interactive-response.test.mjs",
     "test:unit": "node --test test/anti-ban.test.mjs test/anti-crash.test.mjs test/auto-reply.test.mjs test/features.test.mjs test/interactive-message.test.mjs test/interactive-response.test.mjs test/rich.test.mjs",
-    "test:integration": "node --test test/smoke.test.mjs test/transports.test.mjs test/proto.test.mjs"
+    "test:integration": "node --test test/smoke.test.mjs test/transports.test.mjs test/proto.test.mjs",
+    "doctor": "node scripts/doctor.js",
+    "check:syntax": "node scripts/check-syntax.js"
   },
   "dependencies": {
     "@cacheable/node-cache": "^1.4.0",
@@ -204,13 +207,10 @@
     "underscore": "^1.13.8",
     "yaml@npm:^2.6.1": "^2.8.4"
   },
-  "packageManager": "yarn@4.9.2",
   "engines": {
     "node": ">=23.0.0 <25.0.0"
   },
-  "bugs": {
-    "url": "https://github.com/GrenXNewBaileyssV2/GrenXKontlV2/issues"
-  },
+  "packageManager": "yarn@4.9.2",
   "contributors": [
     "WhiskeySockets (original Baileys authors)"
   ],
