@@ -4,20 +4,9 @@
   "version": "2.0.1",
   "description": "WaBail — GRENXHARIMAU fork of Baileys: WhatsApp Web WebSocket library with merged extra socket layers (privacy, interop, GraphQL, message builder), sticker packs, SQLite auth state, native rich message support, anti-ban sender, and anti-crash protection",
   "keywords": [
-    "poucode",
-    "baileys",
-    "whatsapp",
-    "whatsapp-api",
-    "whatsapp-web",
-    "wa-bot",
-    "whatsapp bot",
-    "wabail",
-    "whatsapp-bot",
-    "rich-message",
-    "markdown",
-    "genai",
-    "anti-ban",
-    "anti-crash"
+    "poucode", "baileys", "whatsapp", "whatsapp-api", "whatsapp-web",
+    "wa-bot", "whatsapp bot", "wabail", "whatsapp-bot", "rich-message",
+    "markdown", "genai", "anti-ban", "anti-crash"
   ],
   "homepage": "https://github.com/GrenXNewBaileyssV2/GrenXKontlV2",
   "repository": {
@@ -90,6 +79,7 @@
     "prepack": "npm run build:tsc",
     "prepare": "",
     "preinstall": "node ./engine-requirements.js",
+    "postinstall": "node ./scripts/ensure-sharp.js",
     "release": "release-it",
     "test": "node --test test/smoke.test.mjs test/transports.test.mjs test/features.test.mjs test/proto.test.mjs test/rich.test.mjs test/interactive-message.test.mjs test/interactive-response.test.mjs test/anti-ban.test.mjs test/anti-crash.test.mjs test/auto-reply.test.mjs",
     "test:smoke": "node --test test/smoke.test.mjs",
@@ -122,6 +112,9 @@
     "protobufjs": "^7.5.6",
     "whatsapp-rust-bridge": "0.5.4",
     "ws": "^8.13.0"
+  },
+  "optionalDependencies": {
+    "sharp": "*"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.1",
@@ -158,22 +151,12 @@
   "peerDependencies": {
     "audio-decode": "^2.1.3",
     "jimp": "^1.6.1",
-    "link-preview-js": "^3.0.0",
-    "sharp": "*"
+    "link-preview-js": "^3.0.0"
   },
   "peerDependenciesMeta": {
-    "audio-decode": {
-      "optional": true
-    },
-    "jimp": {
-      "optional": true
-    },
-    "link-preview-js": {
-      "optional": true
-    },
-    "sharp": {
-      "optional": true
-    }
+    "audio-decode": { "optional": true },
+    "jimp": { "optional": true },
+    "link-preview-js": { "optional": true }
   },
   "resolutions": {
     "ajv@npm:^6.12.4": "^6.14.0",
