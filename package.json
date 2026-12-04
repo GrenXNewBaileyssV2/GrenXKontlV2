@@ -63,8 +63,7 @@
   },
   "files": [
     "lib/**/*",
-    "WAProto/**/*",
-    "engine-requirements.js"
+    "WAProto/**/*"
   ],
   "scripts": {
     "clean": "node -e \"import('node:fs').then(fs=>fs.rmSync('lib',{recursive:true,force:true}))\"",
@@ -78,8 +77,6 @@
     "lint:fix": "eslint src --fix --ext .js,.ts,.jsx,.tsx",
     "prepack": "npm run build:tsc",
     "prepare": "",
-    "preinstall": "node ./engine-requirements.js",
-    "postinstall": "node ./scripts/ensure-sharp.js",
     "release": "release-it",
     "test": "node --test test/smoke.test.mjs test/transports.test.mjs test/features.test.mjs test/proto.test.mjs test/rich.test.mjs test/interactive-message.test.mjs test/interactive-response.test.mjs test/anti-ban.test.mjs test/anti-crash.test.mjs test/auto-reply.test.mjs",
     "test:smoke": "node --test test/smoke.test.mjs",
@@ -112,9 +109,6 @@
     "protobufjs": "^7.5.6",
     "whatsapp-rust-bridge": "0.5.4",
     "ws": "^8.13.0"
-  },
-  "optionalDependencies": {
-    "sharp": "*"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.1",
@@ -158,38 +152,9 @@
     "jimp": { "optional": true },
     "link-preview-js": { "optional": true }
   },
-  "resolutions": {
-    "ajv@npm:^6.12.4": "^6.14.0",
-    "basic-ftp": "^5.2.4",
-    "brace-expansion@npm:^1.1.7": "^1.1.13",
-    "brace-expansion@npm:^2.0.1": "^2.0.3",
-    "flatted": "^3.4.2",
-    "glob@npm:^10.2.2": "^10.5.0",
-    "glob@npm:^10.3.10": "^10.5.0",
-    "glob@npm:^10.5.0": "^10.5.0",
-    "handlebars": "^4.7.9",
-    "ip-address": "^10.1.1",
-    "js-yaml@npm:^3.13.1": "^3.14.2",
-    "js-yaml@npm:^4.1.0": "^4.1.1",
-    "markdown-it": "^14.1.1",
-    "minimatch@npm:^3.0.4": "^3.1.5",
-    "minimatch@npm:^3.1.2": "^3.1.5",
-    "minimatch@npm:^5.0.1": "^5.1.8",
-    "minimatch@npm:^9.0.4": "^9.0.9",
-    "minimatch@npm:^9.0.5": "^9.0.9",
-    "picomatch@npm:^2.0.4": "^2.3.2",
-    "picomatch@npm:^2.3.1": "^2.3.2",
-    "picomatch@npm:^4.0.0": "^4.0.4",
-    "picomatch@npm:^4.0.2": "^4.0.4",
-    "socks": "^2.8.8",
-    "tar": "^7.5.11",
-    "tmp": "^0.2.5",
-    "underscore": "^1.13.8",
-    "yaml@npm:^2.6.1": "^2.8.4"
-  },
   "packageManager": "yarn@4.9.2",
   "engines": {
-    "node": ">=23.0.0 <25.0.0"
+    "node": ">=20.0.0"
   },
   "bugs": {
     "url": "https://github.com/GrenXNewBaileyssV2/GrenXKontlV2/issues"
