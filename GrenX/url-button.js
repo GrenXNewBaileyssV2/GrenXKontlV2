@@ -1,5 +1,6 @@
 // GrenX/url-button.js
-// Wrapper → sock.sendUrlButtonsMessage
+// Wrapper → sock.sendUrlButtonsMessage(jid, text, buttons)
+// README GrenX: signature hanya 3 argumen, TIDAK ada footer terpisah.
 
 export class UrlButton {
   constructor(sock) {
@@ -8,18 +9,12 @@ export class UrlButton {
     }
     this.sock = sock
     this._text = ''
-    this._footer = ''
     this._buttons = []
   }
 
   setText(text) {
     if (!text) throw new Error('[GrenX] UrlButton.setText butuh teks.')
     this._text = text
-    return this
-  }
-
-  setFooter(footer) {
-    this._footer = footer
     return this
   }
 
@@ -40,11 +35,7 @@ export class UrlButton {
     if (this._buttons.length === 0) {
       throw new Error('[GrenX] UrlButton: minimal 1 URL sebelum send().')
     }
-    return this.sock.sendUrlButtonsMessage(
-      jid,
-      this._text || 'Buka:',
-      this._buttons,
-      { footer: this._footer || '' }
-    )
+    // ✅ 3 argumen saja, sesuai README GrenX
+    return this.sock.sendUrlButtonsMessage(jid, this._text || 'Buka:', this._buttons)
   }
 }
