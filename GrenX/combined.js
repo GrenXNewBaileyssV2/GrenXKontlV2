@@ -1,6 +1,6 @@
 // GrenX/combined.js
-// Wrapper → sock.sendCombinedButtonsMessage
-// Gabungan beberapa tipe tombol dalam satu pesan.
+// Wrapper → sock.sendCombinedButtonsMessage(jid, text, buttons)
+// README GrenX: signature 3 argumen, TIDAK ada footer.
 
 export class Combined {
   constructor(sock) {
@@ -9,7 +9,6 @@ export class Combined {
     }
     this.sock = sock
     this._text = ''
-    this._footer = ''
     this._buttons = []
   }
 
@@ -19,23 +18,12 @@ export class Combined {
     return this
   }
 
-  setFooter(footer) {
-    this._footer = footer
-    return this
-  }
-
-  /**
-   * Tambah tombol reply (quick reply).
-   */
   addReply(displayText, id) {
     if (!displayText || !id) throw new Error('[GrenX] Combined.addReply butuh displayText DAN id.')
     this._buttons.push({ type: 'reply', displayText, id })
     return this
   }
 
-  /**
-   * Tambah tombol URL.
-   */
   addUrl(displayText, url) {
     if (!displayText) throw new Error('[GrenX] Combined.addUrl butuh displayText.')
     if (!/^https?:\/\//i.test(url || '')) {
@@ -45,18 +33,12 @@ export class Combined {
     return this
   }
 
-  /**
-   * Tambah tombol copy code.
-   */
   addCopy(displayText, code) {
     if (!displayText || !code) throw new Error('[GrenX] Combined.addCopy butuh displayText DAN code.')
     this._buttons.push({ type: 'copy', displayText, id: String(code) })
     return this
   }
 
-  /**
-   * Tambah tombol telepon.
-   */
   addCall(displayText, phone) {
     if (!displayText || !phone) throw new Error('[GrenX] Combined.addCall butuh displayText DAN phone.')
     this._buttons.push({ type: 'call', displayText, id: String(phone) })
@@ -71,11 +53,7 @@ export class Combined {
     if (this._buttons.length > 3) {
       throw new Error('[GrenX] Combined: maksimal 3 tombol.')
     }
-    return this.sock.sendCombinedButtonsMessage(
-      jid,
-      this._text || 'Aksi:',
-      this._buttons,
-      { footer: this._footer || '' }
-    )
+    // ✅ 3 argumen saja, sesuai README GrenX
+    return this.sock.sendCombinedButtonsMessage(jid, this._text || 'Aksi:', this._buttons)
   }
 }
