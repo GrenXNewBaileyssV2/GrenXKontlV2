@@ -1,5 +1,6 @@
 // GrenX/copy-code.js
-// Wrapper → sock.sendCopyCodeMessage
+// Wrapper → sock.sendCopyCodeMessage(jid, text, code, buttonText)
+// README GrenX: signature 4 argumen, TIDAK ada footer.
 
 export class CopyCode {
   constructor(sock) {
@@ -10,7 +11,6 @@ export class CopyCode {
     this._text = ''
     this._code = ''
     this._buttonText = 'Salin kode'
-    this._footer = ''
   }
 
   setText(text) {
@@ -31,20 +31,15 @@ export class CopyCode {
     return this
   }
 
-  setFooter(footer) {
-    this._footer = footer
-    return this
-  }
-
   async send(jid) {
     if (!jid) throw new Error('[GrenX] CopyCode.send butuh jid.')
     if (!this._code) throw new Error('[GrenX] CopyCode: kode belum di-set.')
+    // ✅ 4 argumen saja, sesuai README GrenX
     return this.sock.sendCopyCodeMessage(
       jid,
       this._text || 'Kode:',
       this._code,
-      this._buttonText,
-      { footer: this._footer || '' }
+      this._buttonText
     )
   }
 }
