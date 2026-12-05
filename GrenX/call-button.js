@@ -1,5 +1,6 @@
 // GrenX/call-button.js
-// Wrapper → sock.sendCallButtonMessage
+// Wrapper → sock.sendCallButtonMessage(jid, text, phone, buttonText)
+// README GrenX: signature 4 argumen, TIDAK ada footer.
 
 export class CallButton {
   constructor(sock) {
@@ -10,7 +11,6 @@ export class CallButton {
     this._text = ''
     this._phone = ''
     this._buttonText = 'Telepon'
-    this._footer = ''
   }
 
   setText(text) {
@@ -21,7 +21,6 @@ export class CallButton {
 
   setPhone(phone) {
     if (!phone) throw new Error('[GrenX] CallButton.setPhone butuh nomor.')
-    // Format: +62... atau 62...
     const normalized = String(phone).trim()
     if (!/^\+?\d{6,15}$/.test(normalized)) {
       throw new Error('[GrenX] CallButton: nomor tidak valid (6–15 digit, boleh diawali +).')
@@ -36,20 +35,15 @@ export class CallButton {
     return this
   }
 
-  setFooter(footer) {
-    this._footer = footer
-    return this
-  }
-
   async send(jid) {
     if (!jid) throw new Error('[GrenX] CallButton.send butuh jid.')
     if (!this._phone) throw new Error('[GrenX] CallButton: nomor belum di-set.')
+    // ✅ 4 argumen saja, sesuai README GrenX
     return this.sock.sendCallButtonMessage(
       jid,
       this._text || 'Hubungi:',
       this._phone,
-      this._buttonText,
-      { footer: this._footer || '' }
+      this._buttonText
     )
   }
 }
