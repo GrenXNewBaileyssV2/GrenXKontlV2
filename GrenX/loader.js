@@ -1,43 +1,64 @@
-// GrenX/loader.js
-let _cache = null
+import { readdirSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { dirname, join } from 'node:path'
+
+const __dirname = dirname(fileURLToPath(import.meta.url))
+
+let _mod = null
 let _sock = null
 
 export function registerSocket(sock) {
   if (!sock || typeof sock.sendMessage !== 'function') {
-    throw new Error('[GrenX] Socket tidak valid.')
+    throw new Error('[GrenX] Socket tidak valid. Pastikan makeWASocket GrenX sudah jalan.')
   }
   _sock = sock
 }
 
+export function isRegistered() {
+  return _sock !== null
+}
+
+export function isLoaded() {
+  return _mod !== null
+}
+
 export async function getMB() {
-  if (!_sock) throw new Error('[GrenX] registerSocket dulu.')
+  if (!_sock) {
+    throw new Error('[GrenX] Panggil registerSocket(sock) dulu sebelum getMB().')
+  }
 
-  // Cache direset manual via resetLoader() kalau tuan tambah file baru
-  if (_cache) return _cache
+  if (_mod) return _mod
 
-  const modules = [
-    'button', 'url-button', 'list', 'carousel',
-    'copy-code', 'call-button', 'combined', 'airich',
-    // ← tambah file baru di sini TANPA sentuh index.js bot
-  ]
+  const files = readdirSync(__dirname).filter(
+    (f) =>
+      f.endsWith('.js') &&
+      f !== 'loader.js' &&
+      f !== 'index.js' &&
+      !f.startsWith('_')
+  )
 
-  _cache = {}
-  for (const name of modules) {
+  _mod = {}
+  const loaded = []
+
+  for (const file of files) {
     try {
-      const mod = await import(`./${name}.js`)
-      for (const [clsName, cls] of Object.entries(mod)) {
-        if (typeof cls === 'function' && cls.prototype) {
-          _cache[clsName] = () => new cls(_sock)
+      const mod = await import(`file://${join(__dirname, file)}`)
+      for (const [name, value] of Object.entries(mod)) {
+        if (typeof value === 'function' && value.prototype) {
+          _mod[name] = () => new value(_sock)
+          loaded.push(name)
         }
       }
     } catch (e) {
-      console.warn(`[GrenX] skip ${name}.js:`, e.message)
+      console.warn(`[GrenX] skip ${file}:`, e.message)
     }
   }
-  return _cache
+
+  console.log('[GrenX] module dimuat:', loaded.join(', ') || '(kosong)')
+  return _mod
 }
 
 export function resetLoader() {
-  _cache = null
+  _mod = null
   _sock = null
 }
