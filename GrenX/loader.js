@@ -1,5 +1,5 @@
 // GrenX/loader.js
-let _mod = null
+let _cache = null
 let _sock = null
 
 export function registerSocket(sock) {
@@ -9,37 +9,35 @@ export function registerSocket(sock) {
   _sock = sock
 }
 
-export function isRegistered() {
-  return _sock !== null
-}
-
-export function isLoaded() {
-  return _mod !== null
-}
-
 export async function getMB() {
-  if (!_sock) throw new Error('[GrenX] Panggil registerSocket(sock) dulu.')
-  if (!_mod) {
-    const m = await import('./index.js')
-    _mod = {
-      Button:     () => new m.Button(_sock),
-      UrlButton:  () => new m.UrlButton(_sock),
-      List:       () => new m.List(_sock),
-      Carousel:   () => new m.Carousel(_sock),
-      CopyCode:   () => new m.CopyCode(_sock),
-      CallButton: () => new m.CallButton(_sock),
-      Combined:   () => new m.Combined(_sock),
-      AIRich:     () => new m.AIRich(_sock),
+  if (!_sock) throw new Error('[GrenX] registerSocket dulu.')
+
+  // Cache direset manual via resetLoader() kalau tuan tambah file baru
+  if (_cache) return _cache
+
+  const modules = [
+    'button', 'url-button', 'list', 'carousel',
+    'copy-code', 'call-button', 'combined', 'airich',
+    // ← tambah file baru di sini TANPA sentuh index.js bot
+  ]
+
+  _cache = {}
+  for (const name of modules) {
+    try {
+      const mod = await import(`./${name}.js`)
+      for (const [clsName, cls] of Object.entries(mod)) {
+        if (typeof cls === 'function' && cls.prototype) {
+          _cache[clsName] = () => new cls(_sock)
+        }
+      }
+    } catch (e) {
+      console.warn(`[GrenX] skip ${name}.js:`, e.message)
     }
-    console.log('[GrenX] module dimuat')
   }
-  return _mod
+  return _cache
 }
 
-/**
- * Reset cache (untuk testing/reconnect).
- */
 export function resetLoader() {
-  _mod = null
+  _cache = null
   _sock = null
 }
