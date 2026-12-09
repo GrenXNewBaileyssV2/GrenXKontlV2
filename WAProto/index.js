@@ -23356,6 +23356,9 @@ export const proto = $root.proto = (() => {
                 $root.proto.AIMediaCollectionMetadata.encode(message.aiMediaCollectionMetadata, writer.uint32(/* id 38, wireType 2 =*/306).fork()).ldelim();
             if (message.commandMetadata != null && Object.hasOwnProperty.call(message, "commandMetadata"))
                 $root.proto.BotCommandMetadata.encode(message.commandMetadata, writer.uint32(/* id 39, wireType 2 =*/314).fork()).ldelim();
+                if (message.commentMetadata != null && Object.hasOwnProperty.call(message, "commentMetadata"))
+    $root.proto.CommentMetadata.encode(message.commentMetadata, writer.uint32(/* id 98, wireType 2 =*/786).fork()).ldelim();
+    
             if (message.resolvedToolCallMetadata != null && Object.hasOwnProperty.call(message, "resolvedToolCallMetadata"))
                 $root.proto.BotResolvedToolCallMetadata.encode(message.resolvedToolCallMetadata, writer.uint32(/* id 40, wireType 2 =*/322).fork()).ldelim();
             if (message.subscriptionUpsellMetadata != null && Object.hasOwnProperty.call(message, "subscriptionUpsellMetadata"))
@@ -23564,6 +23567,10 @@ export const proto = $root.proto = (() => {
                         message.pttPromptMetadata = $root.proto.BotPttPromptMetadata.decode(reader, reader.uint32());
                         break;
                     }
+                    case 98: {
+    message.commentMetadata = $root.proto.CommentMetadata.decode(reader, reader.uint32());
+    break;
+}
                 case 999: {
                         message.internalMetadata = reader.bytes();
                         break;
@@ -92580,6 +92587,7 @@ export const proto = $root.proto = (() => {
          * @instance
          */
         Message.prototype.conversation = null;
+        Message.prototype.commentMetadata = null;
 
         /**
          * Message senderKeyDistributionMessage.
@@ -163394,17 +163402,30 @@ default:
          * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
          * @returns {string} The default type url
          */
-        MessageKey.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
-            if (typeUrlPrefix === undefined) {
-                typeUrlPrefix = "type.googleapis.com";
-            }
-            return typeUrlPrefix + "/proto.MessageKey";
-        };
+            MessageKey.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+        if (typeUrlPrefix === undefined) {
+            typeUrlPrefix = "type.googleapis.com";
+        }
+        return typeUrlPrefix + "/proto.MessageKey";
+    };
 
-        return MessageKey;
-    })();
+    return MessageKey;
+})();
 
-    proto.MessageSecretMessage = (function() {
+proto.CommentMetadata = (function() {
+    function CommentMetadata(properties) {
+        if (properties)
+            for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                if (properties[keys[i]] != null)
+                    this[keys[i]] = properties[keys[i]];
+    }
+    CommentMetadata.prototype.commentParentKey = null;
+    CommentMetadata.prototype.replyCount = null;
+    
+    return CommentMetadata;
+})();
+
+proto.MessageSecretMessage = (function() {
 
         /**
          * Properties of a MessageSecretMessage.
