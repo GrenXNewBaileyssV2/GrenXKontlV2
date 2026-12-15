@@ -43,6 +43,11 @@
       "import": "./WAProto/index.js",
       "default": "./WAProto/index.js"
     },
+    "./schema": {
+      "types": "./lib/Utils/proto-schema.d.ts",
+      "import": "./lib/Utils/proto-schema.js",
+      "default": "./lib/Utils/proto-schema.js"
+    },
     "./package.json": "./package.json",
     "./interactive": {
       "types": "./lib/Utils/interactive-message.d.ts",
