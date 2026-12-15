@@ -1,0 +1,39 @@
+
+name: Extract WAProto Patch
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract ZIP
+        run: |
+          ZIP="GrenXKontlV2-WAProto-1058448691-PATCH.zip"
+
+          if [ ! -f "$ZIP" ]; then
+            echo "ZIP tidak ditemukan di root repository!"
+            exit 1
+          fi
+
+          mkdir -p /tmp/patch
+          unzip -o "$ZIP" -d /tmp/patch
+
+          cp -a /tmp/patch/GrenXKontlV2-main/. .
+          rm -f "$ZIP"
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Integrate WAProto 2.3000.1058448691" || echo "No changes"
+          git push
