@@ -29,16 +29,6 @@
       "import": "./lib/Utils/rich-message-utils.js",
       "default": "./lib/Utils/rich-message-utils.js"
     },
-    "./anti-ban": {
-      "types": "./lib/Utils/anti-ban-sender.d.ts",
-      "import": "./lib/Utils/anti-ban-sender.js",
-      "default": "./lib/Utils/anti-ban-sender.js"
-    },
-    "./anti-crash": {
-      "types": "./lib/Utils/anti-crash.d.ts",
-      "import": "./lib/Utils/anti-crash.js",
-      "default": "./lib/Utils/anti-crash.js"
-    },
     "./WAProto": {
       "types": "./WAProto/index.d.ts",
       "import": "./WAProto/index.js",
