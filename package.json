@@ -29,14 +29,11 @@
       "import": "./lib/Utils/rich-message-utils.js",
       "default": "./lib/Utils/rich-message-utils.js"
     },
-<<<<<<< Updated upstream
-=======
     "./anti-crash": {
       "types": "./lib/Utils/anti-crash.d.ts",
       "import": "./lib/Utils/anti-crash.js",
       "default": "./lib/Utils/anti-crash.js"
     },
->>>>>>> Stashed changes
     "./WAProto": {
       "types": "./WAProto/index.d.ts",
       "import": "./WAProto/index.js",
