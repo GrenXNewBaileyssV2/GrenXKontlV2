@@ -2,11 +2,20 @@
   "name": "@poucode/baileys",
   "type": "module",
   "version": "2.0.1",
-  "description": "WaBail — GRENXHARIMAU fork of Baileys: WhatsApp Web WebSocket library with merged extra socket layers (privacy, interop, GraphQL, message builder), sticker packs, SQLite auth state, native rich message support, anti-ban sender, and anti-crash protection",
+  "description": "WaBail — GRENXHARIMAU fork of Baileys: WhatsApp Web WebSocket library with merged extra socket layers (privacy, interop, GraphQL, message builder), sticker packs, SQLite auth state, and native rich message support",
   "keywords": [
-    "poucode", "baileys", "whatsapp", "whatsapp-api", "whatsapp-web",
-    "wa-bot", "whatsapp bot", "wabail", "whatsapp-bot", "rich-message",
-    "markdown", "genai", "anti-ban", "anti-crash"
+    "poucode",
+    "baileys",
+    "whatsapp",
+    "whatsapp-api",
+    "whatsapp-web",
+    "wa-bot",
+    "whatsapp bot",
+    "wabail",
+    "whatsapp-bot",
+    "rich-message",
+    "markdown",
+    "genai"
   ],
   "homepage": "https://github.com/GrenXNewBaileyssV2/GrenXKontlV2",
   "repository": {
@@ -28,11 +37,6 @@
       "types": "./lib/Utils/rich-message-utils.d.ts",
       "import": "./lib/Utils/rich-message-utils.js",
       "default": "./lib/Utils/rich-message-utils.js"
-    },
-    "./anti-crash": {
-      "types": "./lib/Utils/anti-crash.d.ts",
-      "import": "./lib/Utils/anti-crash.js",
-      "default": "./lib/Utils/anti-crash.js"
     },
     "./WAProto": {
       "types": "./WAProto/index.d.ts",
@@ -73,20 +77,18 @@
     "prepack": "npm run build:tsc",
     "prepare": "",
     "release": "release-it",
-    "test": "node --test test/smoke.test.mjs test/transports.test.mjs test/features.test.mjs test/proto.test.mjs test/rich.test.mjs test/interactive-message.test.mjs test/interactive-response.test.mjs test/anti-ban.test.mjs test/anti-crash.test.mjs test/auto-reply.test.mjs",
+    "test": "node --test test/smoke.test.mjs test/transports.test.mjs test/features.test.mjs test/proto.test.mjs test/rich.test.mjs test/interactive-message.test.mjs test/interactive-response.test.mjs test/auto-reply.test.mjs",
     "test:smoke": "node --test test/smoke.test.mjs",
     "test:transports": "node --test test/transports.test.mjs",
     "test:features": "node --test test/features.test.mjs",
     "test:proto": "node --test test/proto.test.mjs",
     "test:rich": "node --test test/rich.test.mjs",
-    "test:antiban": "node --test test/anti-ban.test.mjs",
-    "test:anticrash": "node --test test/anti-crash.test.mjs",
-    "test:all": "node --test test/smoke.test.mjs test/transports.test.mjs test/features.test.mjs test/proto.test.mjs test/rich.test.mjs test/interactive-message.test.mjs test/interactive-response.test.mjs test/anti-ban.test.mjs test/anti-crash.test.mjs test/auto-reply.test.mjs",
+    "test:all": "node --test test/smoke.test.mjs test/transports.test.mjs test/features.test.mjs test/proto.test.mjs test/rich.test.mjs test/interactive-message.test.mjs test/interactive-response.test.mjs test/auto-reply.test.mjs",
     "test:interactive": "node --test test/interactive-message.test.mjs",
     "doctor": "node scripts/doctor.js",
     "check:syntax": "node scripts/check-syntax.js",
     "test:interactive-response": "node --test test/interactive-response.test.mjs",
-    "test:unit": "node --test test/anti-ban.test.mjs test/anti-crash.test.mjs test/auto-reply.test.mjs test/features.test.mjs test/interactive-message.test.mjs test/interactive-response.test.mjs test/rich.test.mjs",
+    "test:unit": "node --test test/auto-reply.test.mjs test/features.test.mjs test/interactive-message.test.mjs test/interactive-response.test.mjs test/rich.test.mjs",
     "test:integration": "node --test test/smoke.test.mjs test/transports.test.mjs test/proto.test.mjs"
   },
   "dependencies": {
