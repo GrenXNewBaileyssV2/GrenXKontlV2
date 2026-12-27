@@ -1,5 +1,5 @@
 {
-  "name": "@poucode/baileys",
+  "name": "@grenxkontlv2/baileys",
   "type": "module",
   "version": "2.0.1",
   "description": "WaBail — GRENXHARIMAU fork of Baileys: WhatsApp Web WebSocket library with merged extra socket layers (privacy, interop, GraphQL, message builder), sticker packs, SQLite auth state, and native rich message support",
@@ -15,7 +15,11 @@
     "whatsapp-bot",
     "rich-message",
     "markdown",
-    "genai"
+    "genai",
+    "grenxkontlv2",
+    "grenxharimau",
+    "grenx",
+    "grentzy"
   ],
   "homepage": "https://github.com/GrenXNewBaileyssV2/GrenXKontlV2",
   "repository": {
@@ -63,7 +67,12 @@
       "types": "./lib/Utils/interactive-response.d.ts",
       "import": "./lib/Utils/interactive-response.js",
       "default": "./lib/Utils/interactive-response.js"
-    }
+    },
+    "./Builder": "./lib/Builder/index.js",
+    "./Builder/richAll": "./lib/Builder/richAll.js",
+    "./Builder/richBuilder": "./lib/Builder/richBuilder.js",
+    "./Builder/socket": "./lib/Builder/socket.js",
+    "./Builder/helper": "./lib/Builder/helper.js"
   },
   "files": [
     "lib/**/*",
