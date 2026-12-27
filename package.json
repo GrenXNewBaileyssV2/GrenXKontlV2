@@ -113,13 +113,16 @@
     "chalk": "^4.1.2",
     "libsignal": "github:tenka-san/libsignal-node",
     "long": "^5.0.0",
-    "lru-cache": "^11.1.0",
+    "lru-cache": "11.2.7",
     "music-metadata": "^11.12.3",
     "p-queue": "^9.0.0",
     "pino": "^9.6",
     "protobufjs": "^7.5.6",
     "whatsapp-rust-bridge": "0.5.4",
     "ws": "^8.13.0"
+  },
+  "overrides": {
+    "lru-cache": "11.2.7"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.1",
